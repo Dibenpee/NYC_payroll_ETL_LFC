@@ -67,7 +67,7 @@ SELECT
         COALESCE(v.regular_gross_paid, 0) +
         COALESCE(v.total_ot_paid, 0) +
         COALESCE(v.total_other_pay, 0)
-    )::NUMERIC(14,2)                AS total_compensation,
+    )::NUMERIC(14,2) AS total_compensation,
     CASE
         WHEN COALESCE(v.ot_hours, 0) > 0 THEN 'Y'
         ELSE 'N'

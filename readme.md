@@ -182,7 +182,7 @@ The fact table stores one row per employee per fiscal year and contains financia
 ### Step 1 — Install the dependency
 
 ```bash
-pip install psycopg2-binary
+pip install psycopg2
 ```
 
 ### Step 2 — Configure the database connection
