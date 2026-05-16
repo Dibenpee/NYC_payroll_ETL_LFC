@@ -4,6 +4,7 @@ from src.utils.sql_loader import read_sql_files
 def init_final_layer(cur):
     final_ddl_query = read_sql_files("sql/ddl/03_create_final_tables.sql")
     cur.execute(final_ddl_query)
+    cur.execute("TRUNCATE TABLE final.nyc_payroll;")
 
 def load_final_layer(cur):
     dim_employee_query  = read_sql_files("sql/dml/03_load_dim_employees.sql")
@@ -14,6 +15,7 @@ def load_final_layer(cur):
 
     cur.execute("SET work_mem = '256MB';")
     cur.execute("SET maintenance_work_mem = '512MB';")
+    
 
     cur.execute(dim_employee_query)
     print("dim_employee loaded successfully")
